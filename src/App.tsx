@@ -104,30 +104,6 @@ export default function App() {
 
       {/* Main Container */}
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-8">
-               {/* Navigation & Header Slogan */}
-        <header className="flex flex-col md:flex-row md:items-center md:justify-between border-b border-slate-200 pb-6 gap-6">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-indigo-600 rounded flex items-center justify-center text-white font-bold">F</div>
-              <h1 className="text-xl font-display font-bold tracking-tight text-slate-900 flex items-center gap-2">
-                Foto
-              </h1>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            {/* Status pills badges */}
-            <div className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-semibold rounded font-mono">
-              <Sparkles size={12} />
-              <span>IA GEMINI: Conectada</span>
-            </div>
-
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded border border-indigo-150 bg-indigo-50/50 text-indigo-700 text-xs font-semibold font-mono">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span>SMTP: Servidor Seguro (Secrets)</span>
-            </div>
-          </div>
-        </header>
 
         {/* Bento grid panels framework */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">

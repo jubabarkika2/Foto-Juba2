@@ -18,8 +18,6 @@ export default function EmailForm({ selectedPhoto, onSendSuccess }: EmailFormPro
   const [errorText, setErrorText] = useState<string | null>(null);
   const [successInfo, setSuccessInfo] = useState<string | null>(null);
   const [simulatedInfo, setSimulatedInfo] = useState<string | null>(null);
-  const [isSavedFeedback, setIsSavedFeedback] = useState(false);
-
   // Recipient memory/autofill helper
   const [recentRecipients, setRecentRecipients] = useState<string[]>([]);
 
@@ -38,21 +36,8 @@ export default function EmailForm({ selectedPhoto, onSendSuccess }: EmailFormPro
     const savedDefault = localStorage.getItem("saved_default_recipient");
     if (savedDefault) {
       setTo(savedDefault);
-      setIsSavedFeedback(true);
     }
   }, []);
-
-  const handleSaveRecipient = () => {
-    if (!to) return;
-    const cleanTo = to.trim();
-    localStorage.setItem("saved_default_recipient", cleanTo);
-    setIsSavedFeedback(true);
-    
-    // Also save it to recent recipients
-    const updated = [cleanTo, ...recentRecipients.filter(r => r !== cleanTo)].slice(0, 5);
-    setRecentRecipients(updated);
-    localStorage.setItem("photo_to_email_recipients", JSON.stringify(updated));
-  };
 
   useEffect(() => {
     const handleDirectSend = () => {
@@ -139,6 +124,7 @@ export default function EmailForm({ selectedPhoto, onSendSuccess }: EmailFormPro
     const updated = [cleanEmail, ...recentRecipients.filter(r => r !== cleanEmail)].slice(0, 5);
     setRecentRecipients(updated);
     localStorage.setItem("photo_to_email_recipients", JSON.stringify(updated));
+    localStorage.setItem("saved_default_recipient", cleanEmail);
   };
 
   const handleAiAnalysis = async (mode: AnalysisMode) => {
@@ -280,26 +266,7 @@ export default function EmailForm({ selectedPhoto, onSendSuccess }: EmailFormPro
         <p className="text-xs text-slate-500">Preencha os dados e escolha se quer otimizar o corpo com Inteligência Artificial</p>
       </div>
 
-      {/* Selected camera attachment review alert */}
-      {selectedPhoto ? (
-        <div className="bg-slate-50 border border-slate-200 p-3 rounded flex items-center gap-3">
-          <div className="w-12 h-12 rounded overflow-hidden shrink-0 border border-slate-250 bg-white">
-            <img src={selectedPhoto.base64Data} alt="Anexo" className="w-full h-full object-cover" />
-          </div>
-          <div className="flex-1 min-w-0">
-            <p className="text-xs text-slate-900 font-semibold truncate">Anexo Anexado com Sucesso</p>
-            <p className="text-[10px] text-indigo-600 font-mono">ID: {selectedPhoto.id} • Capturado às {selectedPhoto.timestamp}</p>
-          </div>
-          <span className="text-[9px] bg-white border border-slate-200 text-slate-500 px-2 py-0.5 rounded font-mono">Pronto</span>
-        </div>
-      ) : (
-        <div className="bg-red-50/50 border border-dashed border-red-200 p-4 rounded text-center">
-          <p className="text-xs text-red-700 font-bold flex items-center justify-center gap-1.5">
-            <AlertTriangle size={14} /> Nenhum anexo selecionado
-          </p>
-          <p className="text-[10px] text-slate-500 mt-1 max-w-[280px] mx-auto">Você ainda pode enviar um e-mail comum, mas para enviar fotos, primeiro tire ou importe uma imagem no painel ao lado.</p>
-        </div>
-      )}
+
 
       {/* AI Assistance Buttons powered by Gemini */}
       <div className="border border-slate-200 bg-slate-50 p-4 rounded flex flex-col gap-3">
@@ -364,47 +331,31 @@ export default function EmailForm({ selectedPhoto, onSendSuccess }: EmailFormPro
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label className="block text-[11px] font-bold text-slate-700 mb-1.5 uppercase tracking-wider">Enviar Para (Destinatário) *</label>
-          <div className="flex gap-2">
-            <div className="relative flex-1">
-              <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 pointer-events-none">
-                <User size={14} />
-              </span>
-              <input
-                type="email"
-                required
-                value={to}
-                onChange={(e) => {
-                  setTo(e.target.value);
-                  setIsSavedFeedback(false);
-                }}
-                placeholder="exemplo@gmail.com"
-                className="w-full bg-slate-50 border border-slate-200 text-slate-800 placeholder-slate-400 pl-9 pr-3 py-2 rounded text-xs focus:ring-1 focus:ring-indigo-500 focus:bg-white focus:outline-none transition-all font-sans"
-              />
-            </div>
-            {to.trim() && (
-              <button
-                type="button"
-                onClick={handleSaveRecipient}
-                className={`px-3 py-2 border rounded text-xs font-bold font-sans transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${
-                  isSavedFeedback
-                    ? "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100"
-                    : "bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border-indigo-200"
-                }`}
-                title="Salvar este destinatário para preenchimento automático futuro"
-              >
-                {isSavedFeedback ? (
-                  <>
-                    <CheckCircle2 size={13} className="text-emerald-600" />
-                    <span>Salvo como padrão!</span>
-                  </>
-                ) : (
-                  <>
-                    <RefreshCw size={11} className="animate-pulse" />
-                    <span>Salvar Padrão</span>
-                  </>
-                )}
-              </button>
-            )}
+          <div className="relative">
+            <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 pointer-events-none">
+              <User size={14} />
+            </span>
+            <input
+              type="email"
+              required
+              value={to}
+              onChange={(e) => {
+                setTo(e.target.value);
+                const val = e.target.value.trim();
+                // Silent background save if it has basic valid email components
+                if (val.includes("@") && val.includes(".")) {
+                  localStorage.setItem("saved_default_recipient", val);
+                }
+              }}
+              onBlur={(e) => {
+                const val = e.target.value.trim();
+                if (val.includes("@")) {
+                  localStorage.setItem("saved_default_recipient", val);
+                }
+              }}
+              placeholder="exemplo@gmail.com"
+              className="w-full bg-slate-50 border border-slate-200 text-slate-800 placeholder-slate-400 pl-9 pr-3 py-2 rounded text-xs focus:ring-1 focus:ring-indigo-500 focus:bg-white focus:outline-none transition-all font-sans"
+            />
           </div>
 
           {/* Quick autofill memory dropdown history pill tags */}
