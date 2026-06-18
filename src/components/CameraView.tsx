@@ -251,10 +251,10 @@ export default function CameraView({ onPhotoCaptured, onFileUpload }: CameraView
   };
 
   return (
-    <div id="camera-mockup-wrapper" className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col p-2.5 sm:p-6 transition-all">
+    <div id="camera-mockup-wrapper" className="bg-white rounded-2xl shadow-sm overflow-hidden flex flex-col p-2.5 sm:p-6 transition-all">
       
       {/* 1. COMPONENTE DA BARRA FIXA (ESTILO CABEÇALHO DO APLICATIVO) */}
-      <div id="header-fixed-bar-ui" className="flex items-center justify-between py-3 px-4 border-b border-slate-100 bg-slate-50/50 rounded-xl mb-4">
+      <div id="header-fixed-bar-ui" className="flex items-center justify-between py-2 px-4 border border-slate-100 bg-slate-50/50 rounded-full mb-4 max-w-[395px] w-full mx-auto">
         {/* Left Aspect: Camera Icon + Foto para... text */}
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-full bg-[#1A73E8] flex items-center justify-center text-white shadow-sm shrink-0">

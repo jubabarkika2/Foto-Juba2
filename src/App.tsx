@@ -115,7 +115,7 @@ export default function App() {
             <CameraView onPhotoCaptured={handlePhotoCaptured} onFileUpload={handleFileUpload} />
 
             {/* Gallery review of captures */}
-            <div className="bg-white border border-slate-200 rounded-lg p-3 sm:p-6 shadow-sm space-y-4">
+            <div className="bg-white rounded-lg p-3 sm:p-6 shadow-sm space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
                    <HardDrive size={15} className="text-slate-400" />
@@ -150,7 +150,7 @@ export default function App() {
             />
 
             {/* Sent logs history & stats */}
-            <div className="bg-white border border-slate-200 rounded-lg p-3 sm:p-6 shadow-sm space-y-4">
+            <div className="bg-white rounded-lg p-3 sm:p-6 shadow-sm space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div className="flex items-center gap-2">
                   <History className="text-slate-400 w-4 h-4" />
@@ -225,22 +225,22 @@ export default function App() {
         </div>
 
         {/* Instructions FAQ footer */}
-        <footer className="border-t border-slate-200 pt-8 mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-slate-500">
-          <div className="space-y-1.5 p-5 bg-white rounded-lg border border-slate-200 shadow-sm">
+        <footer className="border-t border-slate-250/50 pt-8 mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-slate-500">
+          <div className="space-y-1.5 p-5 bg-white rounded-lg shadow-sm">
             <h4 className="font-semibold text-slate-900 flex items-center gap-1.5">
               <Compass size={14} className="text-indigo-600" />
               1. Privacidade Garantida
             </h4>
             <p className="leading-relaxed">Toda a análise feita pela Inteligência Artificial do Gemini é processada no servidor. Nenhum dado ou foto é compartilhado ou mantido publicamente.</p>
           </div>
-          <div className="space-y-1.5 p-5 bg-white rounded-lg border border-slate-200 shadow-sm">
+          <div className="space-y-1.5 p-5 bg-white rounded-lg shadow-sm">
             <h4 className="font-semibold text-slate-900 flex items-center gap-1.5">
               <Sparkles size={14} className="text-indigo-600" />
               2. OCR Avançado (IA)
             </h4>
             <p className="leading-relaxed">O modelo reconhece textos digitados ou manuscritos em fotos, faturas, folhas amassadas, cupons fiscais e anotações informais com alta taxa de acerto.</p>
           </div>
-          <div className="space-y-1.5 p-5 bg-white rounded-lg border border-slate-200 shadow-sm">
+          <div className="space-y-1.5 p-5 bg-white rounded-lg shadow-sm">
             <h4 className="font-semibold text-slate-900 flex items-center gap-1.5">
               <BookOpen size={14} className="text-indigo-600" />
               3. Produção & Envio Real
