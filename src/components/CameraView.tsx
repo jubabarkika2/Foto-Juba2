@@ -235,7 +235,7 @@ export default function CameraView({ onPhotoCaptured, onFileUpload }: CameraView
             <Camera size={16} className="stroke-[2.5]" />
           </div>
           <span className="font-sans font-bold text-slate-800 text-sm tracking-tight">
-            Foto para E-mail
+            Foto
           </span>
         </div>
 
@@ -249,12 +249,10 @@ export default function CameraView({ onPhotoCaptured, onFileUpload }: CameraView
         <button
           id="fixed-bar-enviar-btn"
           onClick={() => {
-            const emailFormEl = document.getElementById("email-composition-pnl");
-            if (emailFormEl) {
-              emailFormEl.scrollIntoView({ behavior: "smooth" });
-            }
+            const event = new CustomEvent("trigger-direct-send");
+            window.dispatchEvent(event);
           }}
-          className="flex items-center gap-2 bg-[#219653] hover:bg-[#1E8449] text-white font-sans font-bold text-xs py-1.5 px-4 rounded-full shadow-sm transition-all text-center"
+          className="flex items-center gap-2 bg-[#219653] hover:bg-[#1E8449] text-white font-sans font-bold text-xs py-1.5 px-4 rounded-full shadow-sm transition-all text-center cursor-pointer"
         >
           <Send size={12} className="fill-white stroke-[1.5]" />
           <span>Enviar</span>

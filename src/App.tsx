@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { HardDrive, Compass, Sparkles, ChevronRight, BookOpen } from "lucide-react";
+import { HardDrive, Compass, Sparkles, ChevronRight, BookOpen, History } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import CameraView from "./components/CameraView";
 import PhotoList from "./components/PhotoList";

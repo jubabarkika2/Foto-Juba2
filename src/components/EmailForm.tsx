@@ -34,6 +34,85 @@ export default function EmailForm({ selectedPhoto, onSendSuccess }: EmailFormPro
     }
   }, []);
 
+  useEffect(() => {
+    const handleDirectSend = () => {
+      if (!to) {
+        setErrorText("Por favor, digite um destinatário (Enviar Para) no formulário abaixo.");
+        const emailFormEl = document.getElementById("email-composition-pnl");
+        if (emailFormEl) {
+          emailFormEl.scrollIntoView({ behavior: "smooth" });
+        }
+        const toInput = document.querySelector('input[type="email"]') as HTMLInputElement;
+        if (toInput) {
+          toInput.focus();
+        }
+        return;
+      }
+
+      // Auto-fill subject and body if empty to ensure smooth and instant delivery
+      let finalSubject = subject;
+      let finalBody = body;
+      
+      if (!subject) {
+        finalSubject = "Foto Capturada";
+        setSubject("Foto Capturada");
+      }
+      if (!body) {
+        finalBody = selectedPhoto ? "Segue em anexo a foto selecionada." : "E-mail enviado do aplicativo.";
+        setBody(selectedPhoto ? "Segue em anexo a foto selecionada." : "E-mail enviado do aplicativo.");
+      }
+
+      // Trigger standard fetch sending logic directly
+      setErrorText(null);
+      setSuccessInfo(null);
+      setSimulatedInfo(null);
+      setIsShutterActive(true);
+
+      fetch("/api/send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          to: to,
+          subject: finalSubject || "Foto Capturada",
+          body: finalBody || "Segue em anexo a foto selecionada.",
+          image: selectedPhoto ? selectedPhoto.base64Data : null,
+        }),
+      })
+      .then(async (res) => {
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || "Erro ao tentar enviar o e-mail.");
+        }
+        saveRecipient(to);
+        const item: EmailHistoryItem = {
+          id: Math.random().toString(36).substring(2, 9),
+          to: to,
+          subject: finalSubject || "Foto Capturada",
+          timestamp: new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }),
+          success: true,
+        };
+        onSendSuccess(item);
+        if (data.simulated) {
+          setSimulatedInfo(data.message);
+        } else {
+          setSuccessInfo(data.message || "E-mail enviado de verdade com sucesso!");
+          setSubject("");
+          setBody("");
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+        setErrorText(`Falha ao Enviar: ${err.message || "Erro de rede ao conectar com o serviço de envio."}`);
+      })
+      .finally(() => {
+        setIsShutterActive(false);
+      });
+    };
+
+    window.addEventListener("trigger-direct-send", handleDirectSend);
+    return () => window.removeEventListener("trigger-direct-send", handleDirectSend);
+  }, [to, subject, body, selectedPhoto, onSendSuccess]);
+
   const saveRecipient = (email: string) => {
     if (!email) return;
     const cleanEmail = email.trim();
@@ -172,7 +251,7 @@ export default function EmailForm({ selectedPhoto, onSendSuccess }: EmailFormPro
   };
 
   return (
-    <div id="email-form-comp" className="bg-white border border-slate-200 rounded-lg p-6 shadow-sm space-y-6">
+    <div id="email-composition-pnl" className="bg-white border border-slate-200 rounded-lg p-6 shadow-sm space-y-6">
       <div>
         <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900 flex items-center gap-2">
           <Mail className="text-indigo-600 w-4 h-4" />

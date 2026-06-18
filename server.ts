@@ -121,8 +121,10 @@ async function startServer() {
         envUser === "seu-email@gmail.com" || 
         envPass === "sua-senha-de-aplicativo"
       ) {
-        return res.status(400).json({
-          error: "Configuração SMTP ausente! Defina as variáveis de ambiente SMTP_USER e SMTP_PASS (sua Senha de Aplicativo do Gmail de 16 dígitos) no painel de Configurações (Secrets) do Google AI Studio para ativar o envio real de e-mails."
+        console.log("Credenciais SMTP ausentes ou padrão. Executando simulação amigável...");
+        return res.json({
+          simulated: true,
+          message: "Modo Simulacão Ativo! Como você ainda não definiu os Secrets de SMTP (variáveis SMTP_USER e SMTP_PASS) nas configurações do Google AI Studio, o aplicativo realizou uma simulação bem-sucedida do fluxo de envio. Quando você definir as suas credenciais reais, o envio será real!",
         });
       }
 
