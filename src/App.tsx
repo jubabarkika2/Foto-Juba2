@@ -103,10 +103,10 @@ export default function App() {
       {/* Decorative subtle header line or elements if any */}
 
       {/* Main Container */}
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-8">
+      <div className="w-full max-w-[1450px] mx-auto px-1 sm:px-4 md:px-6 lg:px-8 pt-4 md:pt-8 space-y-6 md:space-y-8">
 
         {/* Bento grid panels framework */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 overflow-x-hidden">
           
           {/* Column A (Left Column - capturing view + captures history - span 5) */}
           <div className="lg:col-span-5 space-y-6">
@@ -115,7 +115,7 @@ export default function App() {
             <CameraView onPhotoCaptured={handlePhotoCaptured} onFileUpload={handleFileUpload} />
 
             {/* Gallery review of captures */}
-            <div className="bg-white border border-slate-200 rounded-lg p-6 shadow-sm space-y-4">
+            <div className="bg-white border border-slate-200 rounded-lg p-3 sm:p-6 shadow-sm space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
                    <HardDrive size={15} className="text-slate-400" />
@@ -150,7 +150,7 @@ export default function App() {
             />
 
             {/* Sent logs history & stats */}
-            <div className="bg-white border border-slate-200 rounded-lg p-6 shadow-sm space-y-4">
+            <div className="bg-white border border-slate-200 rounded-lg p-3 sm:p-6 shadow-sm space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div className="flex items-center gap-2">
                   <History className="text-slate-400 w-4 h-4" />

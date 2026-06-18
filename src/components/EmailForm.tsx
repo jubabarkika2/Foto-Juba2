@@ -257,7 +257,7 @@ export default function EmailForm({ selectedPhoto, onSendSuccess }: EmailFormPro
   };
 
   return (
-    <div id="email-composition-pnl" className="bg-white border border-slate-200 rounded-lg p-6 shadow-sm space-y-6">
+    <div id="email-composition-pnl" className="bg-white border border-slate-200 rounded-lg p-3 sm:p-6 shadow-sm space-y-6">
       <div>
         <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900 flex items-center gap-2">
           <Mail className="text-indigo-600 w-4 h-4" />

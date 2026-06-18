@@ -30,8 +30,34 @@ export default function CameraView({ onPhotoCaptured, onFileUpload }: CameraView
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const recordingIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Clean streams on unmount
+  // Sync the video element's srcObject with active media stream when stream becomes available
   useEffect(() => {
+    if (videoRef.current && stream) {
+      videoRef.current.srcObject = stream;
+    }
+  }, [stream]);
+
+  // Clean streams on unmount and auto-start camera on mount
+  useEffect(() => {
+    const autoStart = async () => {
+      try {
+        const allDevices = await navigator.mediaDevices.enumerateDevices();
+        const cameras = allDevices.filter(device => device.kind === "videoinput");
+        setDevices(cameras);
+        let defaultId = "";
+        if (cameras.length > 0) {
+          const backCam = cameras.find(c => c.label.toLowerCase().includes("back") || c.label.toLowerCase().includes("traseira") || c.label.toLowerCase().includes("environment"));
+          defaultId = backCam ? backCam.deviceId : cameras[0].deviceId;
+          setActiveDeviceId(defaultId);
+        }
+        await startCamera(defaultId);
+      } catch (e) {
+        await startCamera();
+      }
+    };
+
+    autoStart();
+
     return () => {
       stopCamera();
       if (recordingIntervalRef.current) clearInterval(recordingIntervalRef.current);
@@ -225,7 +251,7 @@ export default function CameraView({ onPhotoCaptured, onFileUpload }: CameraView
   };
 
   return (
-    <div id="camera-mockup-wrapper" className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col p-4 sm:p-6 transition-all">
+    <div id="camera-mockup-wrapper" className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col p-2.5 sm:p-6 transition-all">
       
       {/* 1. COMPONENTE DA BARRA FIXA (ESTILO CABEÇALHO DO APLICATIVO) */}
       <div id="header-fixed-bar-ui" className="flex items-center justify-between py-3 px-4 border-b border-slate-100 bg-slate-50/50 rounded-xl mb-4">
